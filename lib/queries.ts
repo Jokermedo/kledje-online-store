@@ -1,4 +1,4 @@
-import { asc, desc, eq, inArray } from 'drizzle-orm'
+import { and, asc, desc, eq, inArray } from 'drizzle-orm'
 import { db } from '@/lib/db'
 import { orderItems, orders, products, user } from '@/lib/db/schema'
 
@@ -8,6 +8,24 @@ export function getActiveProducts() {
     .from(products)
     .where(eq(products.isActive, true))
     .orderBy(desc(products.createdAt))
+}
+
+export async function getActiveProductById(id: number) {
+  const [product] = await db
+    .select({
+      id: products.id,
+      name: products.name,
+      description: products.description,
+      category: products.category,
+      priceCents: products.priceCents,
+      stock: products.stock,
+      imageUrl: products.imageUrl,
+    })
+    .from(products)
+    .where(and(eq(products.id, id), eq(products.isActive, true)))
+    .limit(1)
+
+  return product ?? null
 }
 
 export async function getAdminDashboardData() {
