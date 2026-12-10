@@ -1,8 +1,6 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
 
-@custom-variant dark (&:is(.dark *));
-
 @theme inline {
   --font-sans: var(--font-cairo), 'Segoe UI', Tahoma, sans-serif;
 
@@ -29,23 +27,50 @@
   --radius-2xl: 1.75rem;
 }
 
+@theme {
+  --animate-fade-up: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-sheet-up: sheet-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes sheet-up {
+    from {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
 :root {
-  color-scheme: dark;
-  --background: #071a33;
-  --foreground: #f4f8ff;
-  --card: #0d2445;
-  --card-foreground: #f4f8ff;
-  --primary: #4656d6;
+  color-scheme: light;
+  --background: #ffffff;
+  --foreground: #0b1b33;
+  --card: #ffffff;
+  --card-foreground: #0b1b33;
+  --primary: #2f3fb8;
   --primary-foreground: #ffffff;
-  --accent: #7fd6ff;
-  --accent-foreground: #071a33;
-  --muted: #13305a;
-  --muted-foreground: #a3b8d8;
-  --border: #1f3d66;
-  --input: #0a2140;
-  --ring: #7fd6ff;
-  --destructive: #ff8a8a;
-  --logo-surface: #ffffff;
+  --accent: #0e7490;
+  --accent-foreground: #ffffff;
+  --muted: #f2f5fa;
+  --muted-foreground: #5a6a84;
+  --border: #e2e8f1;
+  --input: #f7f9fc;
+  --ring: #2f3fb8;
+  --destructive: #c81e3a;
+  --logo-surface: #f2f5fa;
 }
 
 @layer base {
@@ -59,5 +84,16 @@
 
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-ring;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

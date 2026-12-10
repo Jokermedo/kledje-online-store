@@ -19,14 +19,14 @@ export function ProductCard({ product }: { product: StorefrontProduct }) {
         : 'أضيفي للسلة'
 
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card">
+    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-shadow duration-300 hover:shadow-lg">
       <div className="relative aspect-square bg-muted">
         {product.imageUrl ? (
           <img
             src={product.imageUrl}
             alt={product.name}
             loading="lazy"
-            className="size-full object-cover"
+            className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
           />
         ) : (
           <div

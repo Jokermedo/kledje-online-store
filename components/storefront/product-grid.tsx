@@ -57,8 +57,12 @@ export function ProductGrid({ products }: { products: StorefrontProduct[] }) {
       </div>
 
       <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
-        {visibleProducts.map((product) => (
-          <li key={product.id}>
+        {visibleProducts.map((product, index) => (
+          <li
+            key={product.id}
+            className="animate-fade-up"
+            style={{ animationDelay: `${Math.min(index, 7) * 70}ms` }}
+          >
             <ProductCard product={product} />
           </li>
         ))}

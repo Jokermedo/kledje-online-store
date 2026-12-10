@@ -85,7 +85,7 @@ export function CartSheet() {
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="relative flex max-h-[92dvh] w-full flex-col rounded-t-2xl border border-border bg-card md:max-w-lg md:rounded-2xl"
+        className="animate-sheet-up relative flex max-h-[92dvh] w-full flex-col rounded-t-2xl border border-border bg-card md:max-w-lg md:rounded-2xl"
       >
         <header className="flex items-center justify-between gap-3 border-b border-border px-5 py-4">
           <h2 id={titleId} className="text-xl font-bold">
