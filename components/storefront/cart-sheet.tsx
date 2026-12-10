@@ -1,6 +1,5 @@
 'use client'
 
-import Image from 'next/image'
 import { useEffect, useId, useState, type FormEvent } from 'react'
 import { placeOrderAction } from '@/app/actions/orders'
 import { formatPrice } from '@/lib/format'
