@@ -1,7 +1,7 @@
 'use server'
 
 import { randomBytes } from 'node:crypto'
-import { and, eq, gte, inArray, sql } from 'drizzle-orm'
+import { and, count, eq, gte, inArray, sql } from 'drizzle-orm'
 import { revalidatePath } from 'next/cache'
 import type { ActionResult } from '@/lib/action-result'
 import { db } from '@/lib/db'
@@ -19,6 +19,9 @@ export type PlaceOrderResult =
   | { ok: false; error: string }
 
 class OrderError extends Error {}
+
+const PHONE_ORDER_WINDOW_MS = 10 * 60 * 1000
+const MAX_ORDERS_PER_PHONE_WINDOW = 5
 
 function createOrderNumber() {
   return `KLD-${randomBytes(4).toString('hex').toUpperCase()}`
@@ -54,6 +57,19 @@ export async function placeOrderAction(input: unknown): Promise<PlaceOrderResult
 
   try {
     const placed = await db.transaction(async (tx) => {
+      const [{ recentOrders }] = await tx
+        .select({ recentOrders: count() })
+        .from(orders)
+        .where(
+          and(
+            eq(orders.customerPhone, customerPhone),
+            gte(orders.createdAt, new Date(Date.now() - PHONE_ORDER_WINDOW_MS)),
+          ),
+        )
+      if (recentOrders >= MAX_ORDERS_PER_PHONE_WINDOW) {
+        throw new OrderError('تم إرسال طلبات كثيرة من هذا الرقم، حاولي بعد قليل')
+      }
+
       const activeProducts = await tx
         .select()
         .from(products)
