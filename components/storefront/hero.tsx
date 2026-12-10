@@ -3,28 +3,20 @@ import { primaryButtonClassName } from '@/lib/ui-classes'
 
 export function Hero() {
   return (
-    <section className="relative isolate overflow-hidden">
+    <section className="flex flex-col gap-5 px-4 pt-4 md:px-8">
+      <h1 className="sr-only">كليدج: الجمال مش مجرد مظهر</h1>
       <Image
         src="/images/kledje-cover.jpeg"
-        alt=""
-        fill
+        alt="كليدج: الجمال مش مجرد مظهر، دي تجربة ذكية مستنيناك تعيشيها"
+        width={1242}
+        height={380}
         priority
-        sizes="100vw"
-        className="-z-10 object-cover object-[70%_center]"
+        sizes="(min-width: 768px) 768px, 100vw"
+        className="h-auto w-full rounded-2xl"
       />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-background via-background/75 to-background/20" />
-
-      <div className="flex min-h-96 flex-col justify-end gap-4 px-5 pt-24 pb-10 md:px-10">
-        <h1 className="text-balance text-4xl leading-tight font-bold md:text-5xl">
-          الجمال مش مجرد مظهر
-        </h1>
-        <p className="text-pretty text-lg leading-relaxed text-foreground/90">
-          دي تجربة ذكية مستنيناك تعيشيها
-        </p>
-        <a href="#products" className={`${primaryButtonClassName} w-fit`}>
-          تسوقي المنتجات
-        </a>
-      </div>
+      <a href="#products" className={`${primaryButtonClassName} w-full md:w-fit`}>
+        تسوقي المنتجات
+      </a>
     </section>
   )
 }
