@@ -3,28 +3,32 @@ import { primaryButtonClassName } from '@/lib/ui-classes'
 
 export function Hero() {
   return (
-    <section className="relative isolate overflow-hidden">
-      <Image
-        src="/images/kledje-cover.jpeg"
-        alt=""
-        fill
-        priority
-        sizes="100vw"
-        className="-z-10 object-cover object-[70%_center]"
-      />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-background via-background/75 to-background/20" />
-
-      <div className="flex min-h-96 flex-col justify-end gap-4 px-5 pt-24 pb-10 md:px-10">
-        <h1 className="text-balance text-4xl leading-tight font-bold md:text-5xl">
-          الجمال مش مجرد مظهر
-        </h1>
-        <p className="text-pretty text-lg leading-relaxed text-foreground/90">
-          دي تجربة ذكية مستنيناك تعيشيها
-        </p>
-        <a href="#products" className={`${primaryButtonClassName} w-fit`}>
-          تسوقي المنتجات
-        </a>
+    <section className="flex flex-col gap-5 px-4 pt-4 md:px-8">
+      <h1 className="sr-only">كليدج: الجمال مش مجرد مظهر</h1>
+      <div className="animate-fade-up overflow-hidden rounded-3xl shadow-xl shadow-primary/10">
+        <Image
+          src="/images/kledje-cover.jpeg"
+          alt="كليدج: الجمال مش مجرد مظهر، دي تجربة ذكية مستنيناك تعيشيها"
+          width={1242}
+          height={380}
+          priority
+          sizes="(min-width: 768px) 768px, 100vw"
+          className="h-auto w-full"
+        />
       </div>
+      <p
+        className="animate-fade-up text-pretty leading-relaxed text-muted-foreground"
+        style={{ animationDelay: '120ms' }}
+      >
+        منتجات العناية والجمال من البراندات المختارة، واطلبي من موبايلك في دقايق.
+      </p>
+      <a
+        href="#products"
+        className={`${primaryButtonClassName} animate-fade-up w-full md:w-fit`}
+        style={{ animationDelay: '200ms' }}
+      >
+        تسوقي المنتجات
+      </a>
     </section>
   )
 }

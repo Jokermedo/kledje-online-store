@@ -15,10 +15,15 @@ export const MAX_UNITS_PER_ORDER = 60
 
 const EGYPTIAN_MOBILE = /^(?:\+20|0020|0)?1[0125]\d{8}$/
 
-const httpsImageUrl = z
-  .url()
+const productImageUrl = z
+  .string()
   .max(2048)
-  .refine((value) => value.startsWith('https://'), 'Image URL must use https')
+  .refine(
+    (value) =>
+      value.startsWith('https://') ||
+      (value.startsWith('/') && !value.startsWith('//')),
+    'Image must be an https URL or a site path',
+  )
 
 export const productInputSchema = z.object({
   name: z.string().trim().min(2).max(120),
@@ -26,7 +31,7 @@ export const productInputSchema = z.object({
   category: z.string().trim().min(1).max(60),
   price: z.number().positive().max(1_000_000),
   stock: z.number().int().min(0).max(100_000),
-  imageUrl: httpsImageUrl,
+  imageUrl: productImageUrl,
   isActive: z.boolean(),
 })
 
